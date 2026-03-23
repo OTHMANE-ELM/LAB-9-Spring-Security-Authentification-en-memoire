@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Accueil</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 60px auto; padding: 20px; }
+        h2 { color: #333; }
+        .nav { display: flex; gap: 12px; margin-top: 20px; }
+        a { padding: 10px 20px; background: #4a90e2; color: white; text-decoration: none; border-radius: 4px; }
+        a:hover { background: #357abd; }
+        .logout { background: #e74c3c; }
+        .logout:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <h2>Bienvenue !</h2>
+    <p>Vous êtes connecté en tant que : <strong sec:authentication="name"></strong></p>
+    <p>Rôles : <span sec:authentication="authorities"></span></p>
+
+    <div class="nav">
+        <a href="/user/dashboard">Dashboard User</a>
+        <a sec:authorize="hasRole('ADMIN')" href="/admin/dashboard">Dashboard Admin</a>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+</body>
+</html>
